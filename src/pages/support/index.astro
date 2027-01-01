@@ -1,0 +1,58 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { pageJsonLd } from '../../lib/seo';
+---
+
+<Layout
+  title="Nimly Support"
+  description="Contact Nimly, report abuse, and learn how to report and block users."
+  current="support"
+  jsonLd={pageJsonLd('Nimly Support', '/support/', 'Contact Nimly, report abuse, and learn how to report and block users.')}
+>
+  <main class="doc wrap narrow">
+    <h1>Support</h1>
+    <p class="updated">Nimly is a private, friends-only social network for adults (18+).</p>
+
+    <h2>Contact us</h2>
+    <p>
+      For help, questions, or to report abuse, a leak or any inappropriate activity, email
+      <a href="mailto:nimly.app@proton.me">nimly.app@proton.me</a>. In the app: Settings ›
+      Support › Report a problem.
+    </p>
+
+    <h2>Report or block someone</h2>
+    <ul>
+      <li><strong>Post:</strong> tap ••• › Report post, Hide post or Block.</li>
+      <li><strong>Comment:</strong> long-press it › Report comment or Block.</li>
+      <li><strong>Story or profile:</strong> tap ••• › Report or Block.</li>
+      <li>
+        <strong>Chat message:</strong> long-press it › Report. To block, open the chat's info.
+      </li>
+    </ul>
+    <p>
+      Reporting or hiding a post removes it from your feed immediately. Blocking someone
+      removes their content and stops all interaction between your accounts.
+    </p>
+    <p>
+      Every report is reviewed within 24 hours. Content that breaks the <a href="/terms/"
+        >Terms of Use</a
+      > is removed and the account that posted it is banned.
+    </p>
+
+    <h2>Delete your account</h2>
+    <p>
+      In the app: Settings › Delete account. This permanently deletes your profile, posts,
+      stories, messages, media and connections. If you can't open the app, email us from the
+      address above with your username and we'll delete it for you.
+    </p>
+
+    <h2>Rules</h2>
+    <p>
+      You must be 18 or older to use Nimly. There is zero tolerance for objectionable content
+      or abusive users. Read the full <a href="/terms/">Terms of Use</a> and <a href="/privacy/"
+        >Privacy Policy</a
+      >.
+    </p>
+  </main>
+
+</Layout>

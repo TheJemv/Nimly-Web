@@ -1,0 +1,38 @@
+---
+interface Props {
+  current?: 'support' | 'terms' | 'privacy';
+}
+
+const { current } = Astro.props;
+
+const links = [
+  { href: '/support/', label: 'Support', key: 'support' },
+  { href: '/terms/', label: 'Terms', key: 'terms' },
+  { href: '/privacy/', label: 'Privacy', key: 'privacy' },
+] as const;
+---
+
+<header class="animate-fade-in py-5">
+  <div class="wrap flex items-center justify-between gap-4 max-sm:flex-col max-sm:items-start">
+    <a class="flex items-center gap-2.5 text-title no-underline" href="/">
+      <img src="/assets/icon-192.png" alt="" class="size-8 rounded-sm" />
+      Nimly
+    </a>
+    <nav class="flex flex-wrap gap-5">
+      {
+        links.map((link) => (
+          <a
+            href={link.href}
+            aria-current={current === link.key ? 'page' : undefined}
+            class:list={[
+              'text-body no-underline',
+              current === link.key ? 'text-fg' : 'text-muted hover:text-fg',
+            ]}
+          >
+            {link.label}
+          </a>
+        ))
+      }
+    </nav>
+  </div>
+</header>

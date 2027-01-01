@@ -1,0 +1,142 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { pageJsonLd } from '../../lib/seo';
+
+interface FaqGroup {
+  title: string;
+  items: { q: string; a: string }[];
+}
+
+const groups: FaqGroup[] = [
+  {
+    title: 'Getting started',
+    items: [
+      {
+        q: 'What is Nimly?',
+        a: 'Nimly is a private, friends-only social network for adults (18+). You share posts, stories and messages only with the people you accept as friends. There is no public feed, no followers, no strangers, and no ads.',
+      },
+      {
+        q: 'Is Nimly available on Android?',
+        a: 'Nimly is available on iPhone. There is no Android or web version of the app yet.',
+      },
+      {
+        q: 'Who can use Nimly?',
+        a: 'Nimly is only for people 18 and older. Accounts that belong to minors are closed and their data is deleted.',
+      },
+    ],
+  },
+  {
+    title: 'Privacy and safety',
+    items: [
+      {
+        q: 'Who can see my posts and stories?',
+        a: 'Only the friends you accepted. Other users can find your username in search and send you a friend request, but they cannot see anything you share until you accept.',
+      },
+      {
+        q: 'Does Nimly show ads or track me?',
+        a: 'No. Nimly does not show ads, does not sell your data, and does not track you across other apps or websites.',
+      },
+      {
+        q: 'Are my messages private?',
+        a: "Yes. Chats and group chats (up to 5 friends) are end-to-end encrypted, so messages are encrypted on your phone and only the people in the chat can read them. Our servers can't read them. One-time photos are deleted from our servers once they're opened.",
+      },
+      {
+        q: 'Can someone screenshot or record my content?',
+        a: 'Nimly blocks screenshots and screen recordings of the app, and hides the app in the app switcher. Sharing content outside Nimly — including photographing a screen with another phone — breaks the <a href="/terms/">Terms of Use</a> and leads to a permanent ban.',
+      },
+      {
+        q: 'What data does Nimly collect?',
+        a: 'Only what it needs to work: your account, profile, content you share, friends and safety records, notification token, and technical/crash data. Details are in the <a href="/privacy/">Privacy Policy</a>.',
+      },
+    ],
+  },
+  {
+    title: 'Friends, reporting and blocking',
+    items: [
+      {
+        q: 'How do I add a friend?',
+        a: 'Search their username and send a friend request. Once they accept, you can see each other’s posts and stories and start chatting.',
+      },
+      {
+        q: 'How do I report or block someone?',
+        a: 'Tap ••• on a post, story or profile, or long-press a comment or chat message, and choose Report, Hide or Block. Every report is reviewed within 24 hours. More details on the <a href="/support/">Support</a> page.',
+      },
+      {
+        q: 'What happens when content breaks the rules?',
+        a: 'Content that breaks the <a href="/terms/">Terms of Use</a> is removed and the account that posted it is banned. There is zero tolerance for objectionable content or abusive users.',
+      },
+    ],
+  },
+  {
+    title: 'Your account',
+    items: [
+      {
+        q: 'How do I delete my account?',
+        a: 'In the app: Settings › Delete account. This permanently deletes your profile, posts, stories, messages, media and connections. If you can’t open the app, email <a href="mailto:nimly.app@proton.me">nimly.app@proton.me</a> with your username and we’ll delete it for you.',
+      },
+      {
+        q: 'I need help with something else.',
+        a: 'Email <a href="mailto:nimly.app@proton.me">nimly.app@proton.me</a> or, in the app, go to Settings › Support › Report a problem.',
+      },
+    ],
+  },
+];
+
+const stripTags = (s: string) => s.replace(/<[^>]+>/g, '');
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  '@id': 'https://nimly.app/faq/#faq',
+  mainEntity: groups.flatMap((group) =>
+    group.items.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: stripTags(item.a),
+      },
+    })),
+  ),
+};
+
+const pageLd = pageJsonLd(
+  'Nimly FAQ',
+  '/faq/',
+  'Answers about Nimly: privacy, encryption, friends, reporting, and your account.',
+);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [faqLd, ...pageLd['@graph']],
+};
+---
+
+<Layout
+  title="Nimly FAQ"
+  description="Answers about Nimly: privacy, encryption, friends, reporting, and your account."
+  jsonLd={jsonLd}
+>
+  <main class="doc wrap narrow">
+    <h1>FAQ</h1>
+    <p class="updated">
+      Quick answers about Nimly. Can't find what you need? Visit <a href="/support/"
+        >Support</a
+      >.
+    </p>
+
+    {
+      groups.map((group) => (
+        <section>
+          <h2>{group.title}</h2>
+          {group.items.map((item) => (
+            <div class="mt-lg">
+              <h3 class="mt-0 mb-xs">{item.q}</h3>
+              <p class="mt-0" set:html={item.a} />
+            </div>
+          ))}
+        </section>
+      ))
+    }
+  </main>
+</Layout>

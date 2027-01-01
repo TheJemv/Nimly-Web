@@ -1,0 +1,236 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { pageJsonLd } from '../../lib/seo';
+---
+
+<Layout
+  title="Nimly Privacy Policy"
+  description="What data Nimly collects, why, who it's shared with, and your rights."
+  current="privacy"
+  jsonLd={pageJsonLd('Nimly Privacy Policy', '/privacy/', "What data Nimly collects, why, who it's shared with, and your rights.")}
+>
+  <!-- Keep in sync with the App Privacy label in App Store Connect. -->
+  <main class="doc wrap narrow">
+    <h1>Privacy Policy</h1>
+    <p class="updated">Last updated: November 2026</p>
+
+    <div class="card">
+      <p>
+        <strong>The short version:</strong> Nimly only collects what it needs to work. Your
+        messages are end-to-end encrypted, so we can't read them. We don't show ads, we don't
+        sell your data, and we don't track you across other apps or websites.
+      </p>
+    </div>
+
+    <h2>1. Who we are</h2>
+    <p>
+      Nimly is a private, friends-only social network for adults, operated by José Emilio
+      Montes Villarreal in Mexico ("Nimly", "we", "us"). We are responsible for your personal
+      data. Contact: <a href="mailto:nimly.app@proton.me">nimly.app@proton.me</a>.
+    </p>
+
+    <h2>2. What we collect</h2>
+    <table>
+      <thead>
+        <tr><th>Data</th><th>What it includes</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Account</td>
+          <td>
+            Your username, your password (stored only as a secure hash), an account ID, and
+            when you confirmed you're 18+ and accepted the Terms. Nimly doesn't ask for your
+            real name, email or phone number.
+          </td>
+        </tr>
+        <tr>
+          <td>Profile</td>
+          <td>Your avatar settings, bio and highlights.</td>
+        </tr>
+        <tr>
+          <td>What you share</td>
+          <td>
+            Posts (text, photos and videos), comments, likes, stories, highlights and favorite
+            GIFs.
+          </td>
+        </tr>
+        <tr>
+          <td>Friends and safety</td>
+          <td>
+            Your friends, friend requests, the people you block, and the reports you send or
+            that are filed about your content.
+          </td>
+        </tr>
+        <tr>
+          <td>Messages</td>
+          <td>
+            Messages, photos and videos in chats are <strong>end-to-end encrypted</strong>:
+            they're encrypted on your phone and only the people in the chat can decrypt them.
+            Our servers store them encrypted and can't read them. We do see who is in each
+            chat, when messages are sent and what type they are (for example, text or photo),
+            so we can deliver them.
+          </td>
+        </tr>
+        <tr>
+          <td>Notifications</td>
+          <td>A push token for your device, so we can send you notifications.</td>
+        </tr>
+        <tr>
+          <td>Technical and crash data</td>
+          <td>
+            Your IP address, device model, operating system and app version, which our servers
+            log when the app talks to them, and crash reports when the app fails. Crash
+            reports include your account ID, and we remove keys, passwords and message
+            contents from them before they're sent.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <p>
+      With your permission, Nimly uses your <strong>camera, microphone and photo library</strong
+      > only to take or pick the photos and videos you choose to share. We don't access them
+      otherwise.
+    </p>
+    <p>
+      <strong>Nimly Face.</strong> Earlier versions of Nimly offered Nimly Face, an optional
+      feature that used a scan of your face. It is turned off: we don't collect new face data.
+      If you used it before, your face data is deleted when you delete your account, or sooner
+      if you ask us.
+    </p>
+    <p>
+      We <strong>don't</strong> collect your contacts, your location, your browsing history or
+      your advertising identifier.
+    </p>
+
+    <h2>3. Why we use it</h2>
+    <ul>
+      <li>
+        <strong>To run Nimly</strong>: create your account, show your content to your friends,
+        deliver your messages and send notifications.
+      </li>
+      <li>
+        <strong>To keep Nimly safe</strong>: filter objectionable language in public content,
+        review reports, remove content that breaks the <a href="/terms/">Terms of Use</a>, ban
+        abusive accounts and keep banned users out.
+      </li>
+      <li>
+        <strong>To keep it working</strong>: protect our servers from abuse, and find and fix
+        bugs and crashes.
+      </li>
+      <li>
+        <strong>To follow the law</strong>: respond to valid legal requests and report child
+        sexual abuse material to the authorities.
+      </li>
+    </ul>
+    <p>
+      If you're in the European Union or a similar jurisdiction, we rely on these legal bases:
+      providing the service you asked for (our contract with you), our legitimate interest in
+      keeping Nimly safe and working, our legal obligations, and your consent for camera,
+      microphone and photo access, which you can withdraw in your phone's settings.
+    </p>
+
+    <h2>4. Who can see it</h2>
+    <ul>
+      <li>
+        <strong>Your friends</strong> see your profile, posts and stories. Only the people in a
+        chat can read its messages.
+      </li>
+      <li>
+        <strong>Nobody else on Nimly</strong> can see your content. Other users can find your
+        username in search and send you a friend request.
+      </li>
+    </ul>
+    <p>
+      We don't sell or rent your data, and we don't share it for advertising. We run our own
+      servers, and we use these providers, only for the purposes described:
+    </p>
+    <ul>
+      <li><strong>Sentry</strong>: crash reports.</li>
+      <li>
+        <strong>Expo and Apple</strong>: delivering push notifications. Notifications say
+        things like "@friend sent you a message" and never include message contents.
+      </li>
+      <li>
+        <strong>Klipy</strong>: GIF search. The words you search for when picking a GIF are
+        sent to Klipy.
+      </li>
+      <li><strong>DiceBear</strong>: drawing avatar images from your avatar settings.</li>
+      <li><strong>Cloudflare</strong>: carrying network traffic between the app and our servers.</li>
+      <li>
+        <strong>Discord</strong>: private alerts to our team about new reports and server
+        errors, which can include usernames, account IDs and IP addresses.
+      </li>
+    </ul>
+    <p>
+      We may also share data when the law requires it, to protect people from harm, or if
+      Nimly is ever transferred to a new owner (who would have to respect this policy).
+    </p>
+    <p>
+      Some of these providers process data outside your country, including in the United
+      States. When that happens, we rely on the protections required by applicable law.
+    </p>
+
+    <h2>5. How long we keep it</h2>
+    <ul>
+      <li>
+        Your account, profile, posts and messages are kept until you delete them or delete
+        your account.
+      </li>
+      <li>
+        Stories disappear from your friends' view after 24 hours. They stay in your private
+        story archive until you delete them.
+      </li>
+      <li>One-time photos are deleted from our servers once they're opened.</li>
+      <li>Server logs and crash reports are kept for a limited time and then deleted.</li>
+      <li>
+        Reports, and records of banned accounts, are kept as long as we need them to keep
+        Nimly safe and to keep banned users from coming back.
+      </li>
+    </ul>
+
+    <h2>6. Deleting your account</h2>
+    <p>
+      In the app, go to Settings › Delete account. This permanently deletes your profile,
+      posts, stories, media, messages, friends and any Nimly Face data. If you can't open the
+      app, email us with your username and we'll do it for you.
+    </p>
+
+    <h2>7. Your rights</h2>
+    <p>
+      Depending on where you live, you can ask us to access, correct or delete your personal
+      data, to get a copy of it, or to stop or limit how we use it. In Mexico, these are your
+      ARCO rights. Email <a href="mailto:nimly.app@proton.me">nimly.app@proton.me</a> from your
+      account's username and we'll answer within 20 business days. You can also file a
+      complaint with your local data protection authority.
+    </p>
+
+    <h2>8. Security</h2>
+    <p>
+      Messages are end-to-end encrypted, and the keys that decrypt them live only on your
+      phone. If you sign out, a new identity is created next time and your old encrypted
+      messages can no longer be read. All traffic between the app and our servers is
+      encrypted, and Nimly blocks screenshots and screen recordings of the app. No system is
+      perfectly secure, but we work to protect your data.
+    </p>
+
+    <h2>9. Age</h2>
+    <p>
+      Nimly is only for people 18 and older. We close accounts that belong to minors and
+      delete their data. If you think a minor is using Nimly, tell us.
+    </p>
+
+    <h2>10. Changes</h2>
+    <p>
+      If we change this policy, we'll update the date at the top. If the change is important,
+      we'll also tell you in the app.
+    </p>
+
+    <h2>11. Contact</h2>
+    <p>
+      For any privacy question or request, write to <a href="mailto:nimly.app@proton.me"
+        >nimly.app@proton.me</a
+      >.
+    </p>
+  </main>
+
+</Layout>

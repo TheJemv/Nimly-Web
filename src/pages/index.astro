@@ -1,16 +1,222 @@
 ---
+import { Image, getImage } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+
+import homeShot from '../assets/app/01-home.png';
+import chatShot from '../assets/app/04-chat.png';
+import profileShot from '../assets/app/05-profile.png';
+
+const features = [
+  {
+    title: 'Only your friends',
+    text: "Send a friend request, and once it's accepted you can see each other's posts and stories and start chatting. Nobody else can.",
+  },
+  {
+    title: 'Private messages',
+    text: 'End-to-end encrypted chats and group chats with up to 5 friends. One-time photos, GIFs and stickers.',
+  },
+  {
+    title: 'Stays on Nimly',
+    text: 'Screenshots and screen recordings are blocked, the app is hidden in the app switcher, and there are no ads or trackers.',
+  },
+  {
+    title: 'Stories and highlights',
+    text: 'Stories disappear after 24 hours. Keep your favorites as highlights on your profile.',
+  },
+  {
+    title: 'Your avatar',
+    text: 'No profile photo needed: build an avatar from dozens of styles.',
+  },
+  {
+    title: 'Zero tolerance',
+    text: 'Report or block anyone in one tap. Every report is reviewed within 24 hours.',
+  },
+];
+
+const shots = [
+  {
+    src: homeShot,
+    alt: "The Nimly feed with friends' stories and a photo post",
+    offset: '-rotate-[8deg] translate-y-5',
+  },
+  {
+    src: chatShot,
+    alt: 'A private chat in Nimly',
+    offset: 'z-10 -mt-6 max-sm:-mt-3',
+  },
+  {
+    src: profileShot,
+    alt: 'A Nimly profile with posts and highlights',
+    offset: 'rotate-[8deg] translate-y-5',
+  },
+];
+
+const highlights = ['No ads', 'End-to-end encrypted', '18+'];
+
+const faqPreview = [
+  {
+    q: 'Who can see my posts and stories?',
+    a: 'Only the friends you accepted. Nobody else on Nimly can see your content.',
+  },
+  {
+    q: 'Does Nimly show ads or track me?',
+    a: 'No. Nimly does not show ads, does not sell your data, and does not track you across other apps or websites.',
+  },
+  {
+    q: 'Are my messages private?',
+    a: 'Yes. Chats are end-to-end encrypted, so only the people in the chat can read them.',
+  },
+];
+
+const appStoreUrl = 'https://apps.apple.com/app/id6763777680';
+
+const jsonLd = await (async () => {
+  const screenshots = await Promise.all(
+    shots.map((shot) => getImage({ src: shot.src, width: 520, format: 'webp' })),
+  );
+
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    '@id': 'https://nimly.app/#app',
+    name: 'Nimly',
+    operatingSystem: 'iOS',
+    applicationCategory: 'SocialNetworkingApplication',
+    description:
+      'A private social network for you and the people you actually know. No public feed, no followers, no strangers, no ads.',
+    url: 'https://nimly.app',
+    image: 'https://nimly.app/og.png',
+    screenshot: screenshots.map((img) => `https://nimly.app${img.src}`),
+    downloadUrl: appStoreUrl,
+    publisher: { '@id': 'https://nimly.app/#organization' },
+  };
+})();
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout
+  title="Nimly · Your friends, not followers"
+  description="Nimly is a private social network for you and the people you actually know. No public feed, no followers, no strangers, no ads."
+  jsonLd={jsonLd}
+>
+  <main class="relative isolate overflow-hidden">
+    <!-- Soft crimson glow behind the hero -->
+    <div
+      class="animate-glow pointer-events-none absolute inset-x-0 top-0 -z-10 h-[720px] bg-[radial-gradient(ellipse_at_top,rgb(220_20_60/0.18),transparent_62%)]"
+      aria-hidden="true"
+    />
+
+    <section class="wrap pt-14 pb-10 text-center max-sm:pt-8">
+      <h1
+        class="animate-fade-up m-0 mb-4 text-[clamp(36px,7vw,60px)] leading-[1.08] font-bold tracking-[-0.02em]"
+      >
+        Your friends,<br /><span class="text-accent">not followers.</span>
+      </h1>
+      <p
+        class="text-subtitle text-copy animate-fade-up mx-auto mb-lg max-w-[560px]"
+        style="animation-delay: 120ms"
+      >
+        Nimly is a private social network for you and the people you actually know. No
+        public feed, no followers, no strangers — and no ads.
+      </p>
+      <ul
+        class="animate-fade-up mb-7 flex flex-wrap justify-center gap-2"
+        style="animation-delay: 180ms"
+      >
+        {
+          highlights.map((highlight) => (
+            <li class="border-accent-border bg-accent-soft text-sub text-fg rounded-pill border px-3.5 py-1.5">
+              {highlight}
+            </li>
+          ))
+        }
+      </ul>
+      <a
+        class="bg-accent text-button text-on-accent hover:text-on-accent animate-fade-up inline-block rounded-pill px-[26px] py-3.5 no-underline shadow-[0_12px_36px_-12px_rgb(220_20_60/0.8)] transition hover:scale-[1.03] hover:brightness-110"
+        style="animation-delay: 240ms"
+        href={appStoreUrl}>Download on the App Store</a
+      >
+      <span
+        class="text-sub text-muted animate-fade-up mt-3.5 block"
+        style="animation-delay: 320ms">For iPhone · 18+</span
+      >
+    </section>
+
+    <section
+      class="wrap pt-8 pb-20 max-sm:pb-12"
+      aria-label="Screenshots"
+    >
+      <div
+        class="relative flex items-center justify-center gap-0"
+      >
+        <!-- Glow under the phones -->
+        <div
+          class="animate-glow pointer-events-none absolute inset-x-[12%] bottom-[-40px] -z-10 h-[220px] bg-[radial-gradient(ellipse_at_center,rgb(220_20_60/0.22),transparent_70%)] blur-2xl"
+          aria-hidden="true"
+        />
+
+        {
+          shots.map((shot, i) => (
+            <Image
+              src={shot.src}
+              alt={shot.alt}
+              widths={[320, 520]}
+              sizes="(max-width: 640px) 30vw, 260px"
+              format="webp"
+              loading="eager"
+              data-reveal
+              style={`--reveal-delay: ${200 + i * 140}ms`}
+              class:list={[
+                'border-border/70 bg-surface relative -mx-3 h-auto w-[32%] max-w-[260px] rounded-xxl border shadow-[0_30px_60px_-24px_rgb(0_0_0/0.95)] transition duration-300 ease-out hover:z-20 hover:rotate-0 hover:translate-y-0 hover:scale-[1.05] hover:shadow-[0_36px_70px_-20px_rgb(220_20_60/0.4)] max-sm:-mx-2 max-sm:rounded-lg',
+                shot.offset,
+              ]}
+            />
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="wrap grid grid-cols-3 gap-lg pb-16 max-sm:grid-cols-1">
+      {
+        features.map((feature, i) => (
+          <div
+            data-reveal
+            style={`--reveal-delay: ${(i % 3) * 110}ms`}
+            class="group bg-surface/70 border-border hover:border-accent-border hover:bg-surface-elevated rounded-xl border p-xxl shadow-[0_18px_40px_-30px_rgb(0_0_0/1)] backdrop-blur-sm transition duration-300 hover:-translate-y-1 hover:shadow-[0_24px_50px_-28px_rgb(220_20_60/0.45)]"
+          >
+            <h2 class="text-section text-accent m-0 mb-sm">{feature.title}</h2>
+            <p class="text-subtitle text-copy m-0">{feature.text}</p>
+          </div>
+        ))
+      }
+    </section>
+
+    <section class="wrap pb-20 max-sm:pb-12">
+      <div class="narrow mx-auto" data-reveal>
+        <h2 class="text-title text-accent m-0 mb-lg text-center">Quick questions</h2>
+        <div class="grid gap-3">
+          {
+            faqPreview.map((item) => (
+              <details class="group bg-surface/70 border-border hover:border-accent-border open:border-accent-border rounded-lg border px-xl py-lg backdrop-blur-sm transition">
+                <summary class="text-subtitle text-fg flex cursor-pointer list-none items-center justify-between gap-4 marker:content-none [&::-webkit-details-marker]:hidden">
+                  {item.q}
+                  <span
+                    class="text-accent shrink-0 text-lg leading-none transition group-open:rotate-45"
+                    aria-hidden="true"
+                  >
+                    +
+                  </span>
+                </summary>
+                <p class="text-subtitle text-copy mt-md mb-0">{item.a}</p>
+              </details>
+            ))
+          }
+        </div>
+        <p class="text-subtitle text-copy mt-xl mb-0 text-center">
+          <a class="text-fg hover:text-accent" href="/faq/">See all questions</a>
+          ·
+          <a class="text-fg hover:text-accent" href="/support/">Contact support</a>
+        </p>
+      </div>
+    </section>
+  </main>
+</Layout>
