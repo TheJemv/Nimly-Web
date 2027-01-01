@@ -19,5 +19,7 @@ services:
 networks:
   supabase:
     external: true
-    # Nombre real de la red docker de Supabase (docker network ls | grep supabase).
-    name: ${SUPABASE_NETWORK:-supabase_default}
+    # Red docker del servicio "Nimly Supabase" en Coolify (normalmente el uuid del servicio).
+    # Se usa una variable propia de esta stack (NIMLY_WEB_NETWORK) para no chocar con la
+    # SUPABASE_NETWORK que ya usa Nimly-Core. Ver: docker network ls | grep -i supabase
+    name: ${NIMLY_WEB_NETWORK:-supabase_default}
