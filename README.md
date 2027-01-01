@@ -1,43 +1,7 @@
-# Astro Starter Kit: Minimal
+# Nimly
 
-```sh
-bun create astro@latest -- --template minimal
-```
+Nimly is a private, friends-only social network for adults (18+). It's a place for you and the people you actually know: no public feed, no followers, no strangers, and no ads. You share posts, stories and end-to-end encrypted messages only with the friends you accept, and screenshots and screen recordings are blocked so what you share stays on Nimly.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## The website
 
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
-
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `bun install`             | Installs dependencies                            |
-| `bun dev`             | Starts local dev server at `localhost:4321`      |
-| `bun build`           | Build your production site to `./dist/`          |
-| `bun preview`         | Preview your build locally, before deploying     |
-| `bun astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `bun astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+This repository contains the official Nimly website, the English-only site at [app.nimly.cloud](https://app.nimly.cloud). It introduces the app and links to the App Store, and hosts the Support, FAQ, Terms of Use and Privacy Policy pages.
