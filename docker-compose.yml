@@ -1,0 +1,22 @@
+# Coolify Service (Docker Compose) for the Nimly website.
+#
+# Deployed as a Service instead of an Application so the container has a fixed
+# service name: the Cloudflare Tunnel reaches it as http://nimly-web:80 (no
+# uuid/timestamp that changes on every deploy, like api/kong in the other stacks).
+services:
+  nimly-web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    expose:
+      - "80"
+    networks:
+      - default
+      - nimly
+
+networks:
+  nimly:
+    external: true
+    # Coolify project network (docker network ls | grep -x nimly)
+    name: nimly
