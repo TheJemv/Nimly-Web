@@ -1,4 +1,4 @@
-export const SITE_URL = 'https://nimly.app';
+export const SITE_URL = 'https://app.nimly.cloud';
 export const APP_STORE_URL = 'https://apps.apple.com/app/id6763777680';
 
 export interface Crumb {

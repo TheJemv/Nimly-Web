@@ -1,6 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import { pageJsonLd } from '../../lib/seo';
+import { SITE_URL, pageJsonLd } from '../../lib/seo';
 
 interface FaqGroup {
   title: string;
@@ -87,7 +87,7 @@ const stripTags = (s: string) => s.replace(/<[^>]+>/g, '');
 const faqLd = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
-  '@id': 'https://nimly.app/faq/#faq',
+  '@id': `${SITE_URL}/faq/#faq`,
   mainEntity: groups.flatMap((group) =>
     group.items.map((item) => ({
       '@type': 'Question',
