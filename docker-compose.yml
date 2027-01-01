@@ -1,5 +1,5 @@
 services:
-  web:
+  nimly-web:
     build:
       context: .
       dockerfile: Dockerfile
