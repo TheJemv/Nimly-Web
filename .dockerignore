@@ -8,5 +8,4 @@ exp
 .DS_Store
 *.log
 Dockerfile
-docker-compose.yml
 README.md
