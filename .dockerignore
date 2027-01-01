@@ -9,5 +9,4 @@ exp
 *.log
 Dockerfile
 docker-compose.yml
-docker
 README.md
